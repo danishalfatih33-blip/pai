@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kisi-Kisi SAS IPA Kelas VII — Target 100</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263348;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #4ade80;
+      --yellow: #facc15;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .progress-box {
+      margin-top: 16px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .soal-tag {
+      font-size: 0.78rem;
+      background: #0f172a;
+      color: var(--yellow);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      margin-bottom: 10px;
+      border: 1px solid transparent;
+      transition: 0.15s;
+    }
+
+    .topic-item:hover {
+      border-color: var(--border);
+    }
+
+    .topic-item input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--green);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .topic-item.done {
+      opacity: 0.65;
+    }
+
+    .topic-item.done strong {
+      text-decoration: line-through;
+      color: var(--green);
+    }
+
+    .topic-content {
+      font-size: 0.93rem;
+    }
+
+    .formula-box {
+      background: #0f172a;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .uraian-highlight {
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">SAS IPA KELAS VII • KURIKULUM MERDEKA</span>
+      <h1>Kisi-Kisi & Rangkuman Target Nilai 100</h1>
+      <p class="subtitle">SMPIT Nurul Iman • 25 Soal Pilihan Ganda &amp; 5 Soal Uraian — Centang tiap poin setelah kamu kuasai.</p>
+
+      <div class="progress-box">
+        <div class="progress-top">
+          <span>Progres Belajar</span>
+          <span id="progress-text">0 / 16 dikuasai (0%)</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterSection('all', this)">Semua Bab</button>
+      <button class="filter-btn" onclick="filterSection('lab', this)">1. Lab &amp; Metode Ilmiah</button>
+      <button class="filter-btn" onclick="filterSection('ukur', this)">2. Besaran &amp; Pengukuran</button>
+      <button class="filter-btn" onclick="filterSection('makhluk', this)">3. Klasifikasi Makhluk Hidup</button>
+      <button class="filter-btn" onclick="filterSection('zat', this)">4. Sifat &amp; Wujud Zat</button>
+      <button class="filter-btn" onclick="filterSection('uraian', this)">Fokus 5 Uraian</button>
+    </div>
+
+    <!-- BAB 1 -->
+    <section class="section-card" data-cat="lab">
+      <div class="section-header">
+        <h2 class="section-title">1. Alat Laboratorium &amp; Metode Ilmiah</h2>
+        <span class="soal-tag">PG No. 1 – 5</span>
+      </div>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 1 — Alat Laboratorium:</strong> Kenali nama, bahan (kaca/logam/plastik), dan fungsi alat seperti <em>gelas ukur</em> (ukur volume), <em>erlenmeyer</em> (campur larutan), <em>tabung reaksi</em>, <em>pipet tetes</em>, <em>kaki tiga &amp; kasa</em>, serta <em>pembakar spirtus</em>.
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 2 — Urutan Metode Ilmiah:</strong> Observasi &rarr; Rumusan masalah &rarr; Hipotesis &rarr; Eksperimen/percobaan &rarr; Analisis data &rarr; Kesimpulan &rarr; Komunikasi hasil.
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 3 — Ciri Kesimpulan Ilmiah:</strong> Harus objektif, menjawab rumusan masalah, dan disusun berdasarkan <strong>fakta aktual / data hasil percobaan</strong> (bukan opini).
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 4 — Membuktikan Hipotesis:</strong> Dilakukan dengan <strong>melakukan eksperimen / percobaan terkontrol</strong> (mengatur variabel bebas, terikat, dan kontrol).
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 5 — Data Kuantitatif:</strong> Data berupa <strong>angka &amp; satuan</strong> hasil ukur/hitung (misal: tinggi 12 cm, jumlah 5 daun), bukan deskripsi warna/bau (kualitatif).
+        </div>
+      </label>
+    </section>
+
+    <!-- BAB 2 -->
+    <section class="section-card" data-cat="ukur">
+      <div class="section-header">
+        <h2 class="section-title">2. Besaran, Satuan &amp; Pengukuran</h2>
+        <span class="soal-tag">PG No. 6 – 10</span>
+      </div>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 6, 7, 8 — Besaran Pokok &amp; Turunan:</strong>
+          Hafalkan 7 Besaran Pokok SI: Panjang (m), Massa (kg), Waktu (s), Suhu (K), Kuat Arus (A), Intensitas Cahaya (cd), Jumlah Zat (mol). Selain itu (Luas, Volume, Kecepatan, Massa Jenis) adalah <strong>Besaran Turunan</strong>.
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 9 — Jangka Sorong:</strong> Ketelitian umumnya <strong>0,01 cm</strong>.
+          <div class="formula-box">Hasil = Skala Utama (cm) + (Skala Nonius berimpit &times; 0,01 cm)</div>
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 10 — Massa Jenis Bahan Sama:</strong> Benda dari <strong>bahan yang sama</strong> selalu punya <strong>nilai massa jenis (&rho; = m / V) yang sama</strong> meskipun massa dan volumenya berbeda.
+        </div>
+      </label>
+    </section>
+
+    <!-- BAB 3 -->
+    <section class="section-card" data-cat="makhluk">
+      <div class="section-header">
+        <h2 class="section-title">3. Ciri &amp; Klasifikasi Makhluk Hidup</h2>
+        <span class="soal-tag">PG No. 11 – 17</span>
+      </div>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 11 — Cara Memperoleh Makanan:</strong> Tumbuhan bersifat <strong>autotrof</strong> (membuat makanan sendiri lewat fotosintesis), sedangkan hewan bersifat <strong>heterotrof</strong> (memakan organisme lain).
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 12 &amp; 13 — Bambu Apus &amp; Kunci Determinasi Pisang:</strong> Perhatikan ciri morfologi (bentuk daun lanset/menyirip, batang beruas/semu, habitat) dan telusuri pasangan nomor kunci determinasi secara berurutan dari 1a/1b.
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 14 &amp; 15 — Klasifikasi Tumbuhan &amp; Solanaceae:</strong>
+          Monokotil (1 kotiledon, akar serabut, daun sejajar, bunga kelipatan 3) vs Dikotil (2 kotiledon, akar tunggang, daun menyirip/menjari, bunga kelipatan 2/4/5). Cermati ciri pengecualian famili <em>Solanaceae</em> (terong-terongan) pada opsi soal.
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 16 &amp; 17 — Serangga &amp; Kingdom Prokariotik:</strong>
+          Serangga (<em>Insecta</em>) punya tubuh 3 bagian (kepala, dada, perut) dan <strong>3 pasang kaki (6 kaki)</strong>. Dalam 5 kingdom, anggota bersifat <strong>prokariotik</strong> (tanpa membran inti) adalah <strong>Kingdom Monera</strong>.
+        </div>
+      </label>
+    </section>
+
+    <!-- BAB 4 -->
+    <section class="section-card" data-cat="zat">
+      <div class="section-header">
+        <h2 class="section-title">4. Sifat &amp; Perubahan Wujud Zat</h2>
+        <span class="soal-tag">PG No. 18 – 25</span>
+      </div>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 18 – 21 — Sifat Fisika, Kimia, Aluminium &amp; Plasma:</strong>
+          Sifat fisika tidak membentuk zat baru (warna, titik didih, daya hantar). Sifat kimia membentuk zat baru (mudah terbakar/berkarat). <strong>Aluminium</strong> ringan, tahan karat, &amp; konduktor baik. <strong>Plasma</strong> adalah gas terionisasi penghantar listrik (petir, matahari).
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>PG No. 22 – 25 — Perubahan Wujud Zat:</strong>
+          <ul>
+            <li>Kapur barus mengecil &rarr; <strong>Menyublim</strong> (padat &rarr; gas)</li>
+            <li>Terbentuknya salju &rarr; <strong>Mengkristal / Deposisi</strong> (gas &rarr; padat)</li>
+            <li>Pembuatan garam dijemur &rarr; <strong>Menguap</strong> (cair &rarr; gas)</li>
+          </ul>
+        </div>
+      </label>
+    </section>
+
+    <!-- FOKUS URAIAN -->
+    <section class="section-card uraian-highlight" data-cat="uraian">
+      <div class="section-header">
+        <h2 class="section-title">5. Kunci Menjawab 5 Soal Uraian (Wajib Skor Penuh!)</h2>
+        <span class="soal-tag">Uraian No. 1 – 5</span>
+      </div>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>Uraian No. 1 — Massa Jenis Larutan dari Data Botol:</strong>
+          Cari massa bersih dulu (<code>m_cair = m_isi - m_kosong</code>), samakan satuan jika perlu, lalu hitung <code>&rho; = m / V</code> (atau bandingkan rasio massa jenis dengan zat pembanding di soal).
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>Uraian No. 2 — 4 Contoh Perubahan Fisika &amp; 4 Perubahan Kimia:</strong>
+          <div class="formula-box">
+            Fisika: (1) Es mencair, (2) Air menguap, (3) Gula larut dalam air, (4) Kertas dipotong.<br/>
+            Kimia : (1) Kertas dibakar jadi abu, (2) Besi berkarat, (3) Nasi basi, (4) Singkong jadi tape.
+          </div>
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>Uraian No. 3 — Membaca Mikrometer Sekrup:</strong>
+          Perhatikan garis 0,5 mm di skala utama!
+          <div class="formula-box">Hasil = Skala Utama (mm) + (Skala Putar sejajar &times; 0,01 mm)</div>
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>Uraian No. 4 — Menghitung Massa dalam Kilogram (kg):</strong>
+          <div class="formula-box">m = &rho; &times; V &nbsp;&rarr;&nbsp; jika hasil masih gram (g), bagi 1.000 agar jadi kg!</div>
+        </div>
+      </label>
+
+      <label class="topic-item">
+        <input type="checkbox" class="check-item" />
+        <div class="topic-content">
+          <strong>Uraian No. 5 — Membaca Skala Jangka Sorong:</strong>
+          Tulis lengkap langkahnya: nilai SU + (nilai SN berimpit &times; ketelitian) = hasil akhir + satuan (cm/mm).
+        </div>
+      </label>
+    </section>
+
+    <footer>
+      Semangat ulangan besok, Evan! Baca soal pelan-pelan dan cek ulang satuan sebelum dikumpulkan.
+    </footer>
+  </div>
+
+  <script>
+    const checkboxes = document.querySelectorAll('.check-item');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      let checked = 0;
+      checkboxes.forEach((cb) => {
+        const parent = cb.closest('.topic-item');
+        if (cb.checked) {
+          checked++;
+          parent.classList.add('done');
+        } else {
+          parent.classList.remove('done');
+        }
+      });
+      const pct = Math.round((checked / total) * 100);
+      progressText.textContent = `${checked} / ${total} dikuasai (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateProgress));
+
+    function filterSection(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section-card').forEach((sec) => {
+        sec.style.display = (cat === 'all' || sec.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
